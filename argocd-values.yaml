@@ -1,0 +1,23 @@
+global:
+  domain: argocd.thanhtamhcmut.site
+
+server:
+  service:
+    type: ClusterIP
+    servicePortHttp: 80
+    servicePortHttps: 443
+    servicePortHttpsTargetPort: 8080
+    
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hostname: argocd.thanhtamhcmut.site
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    tls: true
+
+configs:
+  params:
+    server.insecure: true
